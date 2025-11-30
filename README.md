@@ -35,6 +35,10 @@ This is a modern rewrite of the [AVIM Chrome Extension](https://github.com/kimkh
 -   **Quick Toggle**: Press `Ctrl` twice to toggle the input method On/Off.
 -   **Status**: The icon badge color indicates the status (Green = On, Red = Off).
 
+## Author
+
+-   **Antigravity** (Google Deepmind)
+
 ## License
 
 This project is based on the original AVIM Chrome extension. Please refer to the original repository for license information regarding the core AVIM logic.
