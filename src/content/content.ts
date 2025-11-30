@@ -60,9 +60,33 @@ function keyDownHandler(e: KeyboardEvent) {
     // For now, simple pass-through or ignore
 }
 
+// Ctrl-Ctrl toggle logic
+let isPressCtrl = false;
+function keyUpHandler(evt: KeyboardEvent) {
+    const code = evt.which || evt.keyCode;
+    // Press Ctrl twice to off/on AVIM
+    if (code === 17) { // Ctrl key
+        if (isPressCtrl) {
+            isPressCtrl = false;
+            chrome.runtime.sendMessage({ 'turn_avim': 'onOff' }, (response) => {
+                // Config will be updated via storage listener
+            });
+        } else {
+            isPressCtrl = true;
+            // Must press twice in 300ms
+            setTimeout(function () {
+                isPressCtrl = false;
+            }, 300);
+        }
+    } else {
+        isPressCtrl = false;
+    }
+}
+
 // Attach listeners
 document.addEventListener('keypress', keyPressHandler, true);
 document.addEventListener('keydown', keyDownHandler, true);
+document.addEventListener('keyup', keyUpHandler, true);
 
 // Handle iframes (basic support)
 // In Manifest V3, content scripts can be injected into all frames with "all_frames": true

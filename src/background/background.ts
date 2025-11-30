@@ -66,4 +66,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         });
         return true; // Indicates async response
     }
+
+    if (request.turn_avim) {
+        chrome.storage.local.get(['onOff'], (result) => {
+            const currentOnOff = (result.onOff !== undefined) ? Number(result.onOff) : 1;
+            const newOnOff = currentOnOff === 1 ? 0 : 1;
+            chrome.storage.local.set({ onOff: newOnOff }, () => {
+                sendResponse({ onOff: newOnOff });
+            });
+        });
+        return true;
+    }
 });
